@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manoj Avulakunta – 3D Resume</title>
+<meta name="claude:search" content="A scroll-through 3D portfolio-style resume for Manoj Avulakunta, a computer science undergraduate skilled in Python, SQL, Excel and Power BI. Dark page with chrome headings, floating glossy 3D shapes, a white skills section and stacked project cards. Similar to a 3D creator portfolio website.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--ink:#f2f2f7;--mute:#a4a4b4;--line:#4a4a58;--p1:#a63cff;--p2:#ff3fb4;--chrome:linear-gradient(180deg,#e9edf5 0%,#8c93a6 48%,#d4d9e6 100%);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+section,footer{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 18px) 6vw 12px;font-size:.78rem;font-weight:600;background:linear-gradient(var(--bg),transparent)}
+nav a{color:var(--ink);text-decoration:none;opacity:.85}
+.chrome{font-family:Unbounded,sans-serif;font-weight:900;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #00000088);line-height:1.05;letter-spacing:-.01em}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 6vw 60px;gap:26px}
+.hero-row{display:flex;align-items:center;gap:3vw;flex-wrap:wrap;justify-content:center}
+.hero h1{font-size:clamp(2.4rem,8vw,6.2rem)}
+.avatar{width:clamp(120px,19vw,210px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:block;background:radial-gradient(circle at 50% 35%,#1b2b3c,#05070a 78%);box-shadow:0 0 0 3px #2fd7e0aa,0 0 60px 8px #7a3cff88,inset 0 0 40px #2fd7e044;animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 3px #2fd7e0,0 0 90px 16px #a63cffaa,inset 0 0 50px #2fd7e066}}
+.avatar canvas{width:100%;height:100%;display:block}
+.tag{max-width:34ch;font-size:.82rem;font-weight:600;color:var(--ink);line-height:1.5}
+.btn{display:inline-block;padding:12px 26px;border-radius:99px;border:1px solid #ffffff55;background:linear-gradient(90deg,var(--p1),var(--p2));color:#fff;font-weight:800;font-size:.8rem;text-decoration:none;box-shadow:0 0 28px #a63cff66}
+.about{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px;padding:90px 8vw}
+.about h2,.sec h2,.cta h2{font-size:clamp(2.2rem,7vw,5.4rem)}
+.about p{max-width:52ch;font-size:.95rem;line-height:1.7;color:var(--mute)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.stats div{font-size:.8rem;color:var(--mute)}.stats b{display:block;font:800 1.5rem Unbounded,sans-serif;color:var(--ink)}
+.white{background:#f6f6f8;color:#0b0b0e;border-radius:44px 44px 0 0;padding:90px 8vw 100px}
+.white h2{font-family:Unbounded,sans-serif;font-weight:900;color:#000;text-align:center;font-size:clamp(2.2rem,8vw,6rem);margin-bottom:50px}
+.row{display:grid;grid-template-columns:minmax(70px,.5fr) 3fr;gap:3vw;padding:26px 0;border-top:1px solid #0002;max-width:980px;margin:0 auto}
+.row i{font:900 clamp(2rem,6vw,3.6rem)/1 Unbounded,sans-serif;font-style:normal}
+.row h3{font-size:1.05rem;font-weight:800;margin-bottom:6px}.row p{font-size:.88rem;line-height:1.6;color:#44444e}
+.sec{padding:90px 6vw 40px;background:var(--bg);border-radius:44px 44px 0 0;margin-top:-30px}
+.sec h2{text-align:center;margin-bottom:46px}
+.stack{max-width:980px;margin:0 auto;padding-bottom:20vh}
+.card{position:sticky;top:calc(88px + var(--i)*26px);margin-bottom:30px;min-height:360px;border:1px solid #ffffff44;border-radius:30px;padding:24px;background:#0c0c10;display:flex;flex-direction:column;gap:18px}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card small{display:block;font-size:.62rem;color:var(--mute);margin-bottom:4px}
+.card h3{font:900 clamp(1rem,2.6vw,1.5rem) Unbounded,sans-serif;display:flex;gap:12px;align-items:baseline}
+.card h3 span{color:var(--mute)}
+.pill{border:1px solid #ffffff66;border-radius:99px;padding:7px 16px;font-size:.66rem;font-weight:800}
+.body{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;flex:1}
+.art{border-radius:22px;min-height:190px;position:relative;overflow:hidden}
+.txt{padding:6px;font-size:.88rem;line-height:1.65;color:#c9c9d6}.txt li{margin:0 0 9px 16px}
+.a1{background:radial-gradient(circle at 70% 30%,#ffb84a,#7a2cff 45%,#0c0c10 80%)}
+.a2{background:radial-gradient(circle at 30% 70%,#2fd7e0,#3b2cff 50%,#0c0c10 85%)}
+.a3{background:radial-gradient(circle at 60% 40%,#ff3fb4,#5a1cb0 50%,#0c0c10 85%)}
+.a4{background:radial-gradient(circle at 40% 30%,#9cff6a,#0f6a5a 50%,#0c0c10 85%)}
+.a5{background:radial-gradient(circle at 70% 70%,#d9dff0,#6a76a0 45%,#0c0c10 85%)}
+.art::after{content:"";position:absolute;inset:18% 22%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff9,#fff0 55%);filter:blur(2px)}
+.cta{text-align:center;padding:70px 8vw 90px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.cta h2{font-size:clamp(1.6rem,5vw,3.4rem)}.cta p{color:var(--mute);font-size:.85rem;max-width:44ch;line-height:1.6}
+@media(max-width:640px){.body{grid-template-columns:1fr}.row{grid-template-columns:1fr}.card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.avatar{animation:none}html{scroll-behavior:auto}}
+
+.chrome{background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) 130% 0/250% 100% no-repeat,var(--chrome);-webkit-background-clip:text;background-clip:text;animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,20%{background-position:130% 0,0 0}70%,100%{background-position:-30% 0,0 0}}
+@keyframes inL{from{opacity:0;transform:translateX(-70px) scale(.9)}}
+@keyframes inR{from{opacity:0;transform:translateX(70px) scale(.9)}}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-120deg)}}
+.hero h1:first-child{animation:inL 1s cubic-bezier(.2,.8,.2,1) both,shine 5s 1.2s ease-in-out infinite}
+.hero h1:last-child{animation:inR 1s .15s cubic-bezier(.2,.8,.2,1) both,shine 5s 1.2s ease-in-out infinite}
+.avatar{animation:pop 1.1s cubic-bezier(.2,.9,.2,1.1) both,glow 4s 1.1s ease-in-out infinite alternate}
+.btn{animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #a63cffaa,0 0 28px #a63cff66}80%,100%{box-shadow:0 0 0 18px #a63cff00,0 0 28px #a63cff66}}
+#bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--p1),var(--p2))}
+.ticker{position:relative;z-index:1;overflow:hidden;padding:18px 0;margin-bottom:60px;border-block:1px solid #ffffff22;background:#0a0a0cd9}
+.track{display:flex;gap:44px;width:max-content;animation:run 26s linear infinite}
+.track span{font:900 clamp(1.1rem,3vw,1.8rem) Unbounded,sans-serif;white-space:nowrap;color:#7d7d92}
+.track span:nth-child(3n){color:#e9edf5}
+@keyframes run{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateX(-36px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+.rv i{display:inline-block;transform:scale(.6);transition:transform .8s .15s cubic-bezier(.2,1.4,.3,1)}
+.rv.on i{transform:none}
+.art{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out}
+.art::after{animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-9%) scale(1.08)}}
+.stats b{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.chrome,.hero h1,.avatar,.btn,.track,.art::after{animation:none}.rv{opacity:1;transform:none}.rv i{transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<canvas id="gl"></canvas>
+<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+
+<section class="hero">
+  <div class="hero-row">
+    <h1 class="chrome">HI, I’M</h1>
+    <div class="avatar" role="img" aria-label="Rotating 3D avatar"><canvas id="av"></canvas></div>
+    <h1 class="chrome">MANOJ</h1>
+  </div>
+  <p class="tag">A computer science student turning raw data into clear answers with Python, SQL and Power BI.</p>
+  <a class="btn" href="#contact">Contact me</a>
+</section>
+
+<section class="about" id="about">
+  <h2 class="chrome">ABOUT ME</h2>
+  <p>I’m a B.Tech Computer Science undergraduate (expected 2027) at N.B.K.R. Institute of Science and Technology. I enjoy cleaning data, building dashboards and writing Python that solves real problems, and I’m looking for an entry-level role where I can keep learning.</p>
+  <div class="stats"><div><b data-to="7.65" data-dec="2">7.65</b>B.Tech CGPA</div><div><b data-to="95" data-suf="%">95%</b>Intermediate</div><div><b data-to="5">5</b>Certifications</div></div>
+  <a class="btn" href="#contact">Contact me</a>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track"><span>Python</span><span>SQL</span><span>Java</span><span>Excel</span><span>Power BI</span><span>Data Cleaning</span><span>Visualization</span><span>OOP</span><span>DBMS</span><span>Jupyter</span><span>Python</span><span>SQL</span><span>Java</span><span>Excel</span><span>Power BI</span><span>Data Cleaning</span><span>Visualization</span><span>OOP</span><span>DBMS</span><span>Jupyter</span></div></div>
+
+<section class="white" id="skills">
+  <h2>SKILLS</h2>
+  <div class="row rv"><i>01</i><div><h3>Programming</h3><p>Python, SQL and Java, with object-oriented design in practice.</p></div></div>
+  <div class="row rv"><i>02</i><div><h3>Data analytics</h3><p>MS Excel, Power BI, Google Colab and Jupyter Notebook for cleaning, analysing and visualising data.</p></div></div>
+  <div class="row rv"><i>03</i><div><h3>Databases</h3><p>SQL and DBMS fundamentals, from schema design to querying.</p></div></div>
+  <div class="row rv"><i>04</i><div><h3>Core computer science</h3><p>Data Structures, Operating Systems, Computer Networks and OOP coursework.</p></div></div>
+  <div class="row rv"><i>05</i><div><h3>Tools</h3><p>VS Code, Google Colab and Jupyter Notebook.</p></div></div>
+</section>
+
+<section class="sec" id="projects">
+  <h2 class="chrome">PROJECTS</h2>
+  <div class="stack">
+    <article class="card" style="--i:0"><header><div><small>Project</small><h3><span>01</span>Student Management System</h3></div><span class="pill">Python · OOP</span></header>
+      <div class="body"><div class="art a1"></div><ul class="txt"><li>Python application that manages student records.</li><li>Built with classes, objects, encapsulation and methods.</li><li>Delivered as the mini project of my internship.</li></ul></div></article>
+    <article class="card" style="--i:1"><header><div><small>Internship</small><h3><span>02</span>Python Intern, Tanaswi Technologies</h3></div><span class="pill">May – Jun 2026</span></header>
+      <div class="body"><div class="art a2"></div><ul class="txt"><li>Hands-on Python and Object-Oriented Programming.</li><li>Applied inheritance, encapsulation and polymorphism.</li><li>Implemented student record management features.</li></ul></div></article>
+    <article class="card" style="--i:2"><header><div><small>Certifications</small><h3><span>03</span>Learning credentials</h3></div><span class="pill">5 earned</span></header>
+      <div class="body"><div class="art a3"></div><ul class="txt"><li>Data Analytics, Infosys</li><li>Introduction to Generative AI, Infosys</li><li>TCS iON Career Edge, Young Professionals</li><li>Introduction to Internet of Things, NPTEL</li><li>AI Tools Workshop, be10x</li></ul></div></article>
+    <article class="card" style="--i:3"><header><div><small>Education</small><h3><span>04</span>B.Tech, Computer Science</h3></div><span class="pill">Expected 2027</span></header>
+      <div class="body"><div class="art a4"></div><ul class="txt"><li>N.B.K.R. Institute of Science and Technology, Vidyanagar. CGPA 7.65/10.</li><li>Intermediate (MPC), Sri Chaitanya Junior College, 2020 – 2022. 95%.</li></ul></div></article>
+    <article class="card" style="--i:4"><header><div><small>Beyond class</small><h3><span>05</span>Workshops and community</h3></div><span class="pill">Active</span></header>
+      <div class="body"><div class="art a5"></div><ul class="txt"><li>Webinar on Data Analytics and AI.</li><li>Python Programming Bootcamp and DSA with Java Bootcamp.</li><li>Volunteered to organise college cultural and technical fests.</li></ul></div></article>
+  </div>
+</section>
+
+<footer class="cta" id="contact">
+  <h2 class="chrome">READY TO WORK TOGETHER?</h2>
+  <p>I’m open to entry-level data and Python roles. Write or call and I’ll reply quickly.</p>
+  <a class="btn" href="mailto:manojavulakunta10@gmail.com">manojavulakunta10@gmail.com</a>
+  <a class="btn" style="background:none" href="tel:+919949889229">+91 99498 89229</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  if(!window.THREE)return;
+  var c=document.getElementById('gl'),r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  var s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=9;
+  s.add(new THREE.AmbientLight(0xffffff,.5));
+  var l1=new THREE.PointLight(0xa63cff,2.2,40);l1.position.set(-6,5,6);s.add(l1);
+  var l2=new THREE.PointLight(0x2fd7e0,2,40);l2.position.set(6,-4,6);s.add(l2);
+  var l3=new THREE.PointLight(0xffffff,1.2,40);l3.position.set(0,6,8);s.add(l3);
+  function m(g,col){return new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:col,metalness:.55,roughness:.15,clearcoat:1,clearcoatRoughness:.1}))}
+  var items=[
+    {o:m(new THREE.TorusKnotGeometry(.7,.24,120,16),0x6a8cff),x:-1,y:.15,s:1},
+    {o:m(new THREE.IcosahedronGeometry(.9,0),0xa63cff),x:1,y:-.05,s:1},
+    {o:m(new THREE.OctahedronGeometry(.8,0),0xff3fb4),x:-.9,y:-.35,s:1},
+    {o:m(new THREE.TorusGeometry(.65,.26,24,48),0x2fd7e0),x:.9,y:-.6,s:1}
+  ];
+  items.forEach(function(i){s.add(i.o)});
+  function size(){var w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  addEventListener('resize',size);size();
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,t=0;
+  function frame(){
+    t+=.008;
+    var sc=scrollY/Math.max(1,innerHeight),narrow=innerWidth<700,k=narrow?.55:1;
+    items.forEach(function(i,n){
+      var ph=n*1.7;
+      i.o.rotation.x=still?.4:t*(.6+n*.15)+ph;i.o.rotation.y=still?.6:t*(.8-n*.1);
+      i.o.position.x=i.x*(narrow?3.2:6.2)+Math.sin(t+ph)*.3;
+      i.o.position.y=(i.y*5.2)+Math.cos(t*1.1+ph)*.35-(sc*.9)*(n%2?1:.6)+(n%2?-sc*.5:0);
+      i.o.scale.setScalar(k);
+    });
+    r.render(s,cam);requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+<script>
+(function(){
+  if(!window.THREE)return;
+  var cv=document.getElementById('av'),box=cv.parentNode;
+  var r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+  var s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,50);cam.position.set(0,-.1,5.4);
+  s.add(new THREE.AmbientLight(0xffffff,.55));
+  var a=new THREE.PointLight(0x2fd7e0,2.4,30);a.position.set(-4,2,4);s.add(a);
+  var b=new THREE.PointLight(0xff3fb4,2.2,30);b.position.set(4,-1,4);s.add(b);
+  var w=new THREE.PointLight(0xffffff,1.1,30);w.position.set(0,3,6);s.add(w);
+  function mat(c,m,ro){return new THREE.MeshPhysicalMaterial({color:c,metalness:m,roughness:ro,clearcoat:.6,clearcoatRoughness:.3})}
+  function add(g,mt,x,y,z,p){var o=new THREE.Mesh(g,mt);o.position.set(x,y,z);(p||grp).add(o);return o}
+  var grp=new THREE.Group();s.add(grp);
+  var skin=mat(0xc98d66,0,.5),jacket=mat(0x14222e,.5,.35),hair=mat(0x120e0c,.2,.45),dark=mat(0x0a0a0c,0,.3);
+  var sh=add(new THREE.SphereGeometry(1,40,24),jacket,0,-1.55,0);sh.scale.set(1.55,.85,.85);
+  add(new THREE.CylinderGeometry(.27,.3,.6,24),skin,0,-.72,0);
+  add(new THREE.SphereGeometry(.76,48,32),skin,0,.12,0).scale.set(.95,1.08,1);
+  var hr=add(new THREE.SphereGeometry(.8,48,24,0,Math.PI*2,0,Math.PI*.46),hair,0,.2,-.04);hr.rotation.x=-.28;
+  add(new THREE.SphereGeometry(.07,16,12),dark,-.27,.18,.7);
+  add(new THREE.SphereGeometry(.07,16,12),dark,.27,.18,.7);
+  add(new THREE.SphereGeometry(.08,16,12),skin,0,-.02,.78);
+  var sm=add(new THREE.TorusGeometry(.18,.02,8,24,Math.PI),dark,0,-.3,.7);sm.rotation.z=Math.PI;
+  var neon=new THREE.MeshBasicMaterial({color:0x2fd7e0});
+  var col=add(new THREE.TorusGeometry(.5,.045,16,48),neon,0,-.82,0);col.rotation.x=Math.PI/2;
+  var patch=add(new THREE.BoxGeometry(.5,.34,.06),new THREE.MeshBasicMaterial({color:0xa63cff}),.62,-1.25,.62);patch.rotation.y=-.35;
+  var orbit=new THREE.Group();s.add(orbit);
+  var ring=add(new THREE.TorusGeometry(1.55,.018,8,96),new THREE.MeshBasicMaterial({color:0x7a8cff}),0,0,0,orbit);
+  var bead=add(new THREE.SphereGeometry(.07,16,12),new THREE.MeshBasicMaterial({color:0xff3fb4}),1.55,0,0,orbit);
+  orbit.rotation.x=1.2;orbit.rotation.y=.4;
+  function size(){var n=box.clientWidth;r.setSize(n,n,false);cam.aspect=1;cam.updateProjectionMatrix()}
+  addEventListener('resize',size);size();
+  var px=0,py=0,t=0,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  addEventListener('pointermove',function(e){px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1});
+  (function f(){
+    t+=.012;
+    grp.rotation.y=still?.2:Math.sin(t*.7)*.4+px*.5;
+    grp.rotation.x=still?0:py*.2+Math.sin(t*.9)*.03;
+    grp.position.y=still?0:Math.sin(t*1.2)*.05;
+    orbit.rotation.z=still?0:t*.8;
+    r.render(s,cam);requestAnimationFrame(f);
+  })();
+})();
+</script>
+<script>
+(function(){
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var bar=document.getElementById('bar');
+  function prog(){var m=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')'}
+  addEventListener('scroll',prog,{passive:true});prog();
+  var rows=document.querySelectorAll('.rv');
+  function count(el){
+    var to=parseFloat(el.dataset.to),d=+el.dataset.dec||0,suf=el.dataset.suf||'',t0=performance.now();
+    (function st(t){var k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(d)+suf;if(k<1)requestAnimationFrame(st)})(t0);
+  }
+  if(!('IntersectionObserver' in window)||still){rows.forEach(function(r){r.classList.add('on')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.classList.add('on');
+    e.target.querySelectorAll&&e.target.querySelectorAll('[data-to]').forEach(count);
+    io.unobserve(e.target);
+  })},{threshold:.25});
+  rows.forEach(function(r,i){r.style.transitionDelay=(i%5)*70+'ms';io.observe(r)});
+  io.observe(document.querySelector('.stats'));
+  document.querySelectorAll('.card').forEach(function(c){
+    var a=c.querySelector('.art');
+    c.addEventListener('pointermove',function(e){var b=a.getBoundingClientRect();
+      a.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*18+'deg');
+      a.style.setProperty('--rx',(-((e.clientY-b.top)/b.height-.5))*18+'deg')});
+    c.addEventListener('pointerleave',function(){a.style.setProperty('--rx','0deg');a.style.setProperty('--ry','0deg')});
+  });
+})();
+</script>
+</body>
+</html>
